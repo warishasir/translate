@@ -1,0 +1,37 @@
+:root { --ink:#20212b; --muted:#747583; --line:#e5e5e9; --purple:#6659d9; --lavender:#f5f3ff; --paper:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:#fbfbfc; color:var(--ink); font-family:"DM Sans", Arial, sans-serif; display:flex; flex-direction:column; }
+.page-shell { width:min(100% - 40px, 1000px); margin:0 auto; flex:1; padding:45px 0 24px; }
+header { display:flex; align-items:center; justify-content:space-between; margin-bottom:58px; }
+.brand { color:var(--ink); text-decoration:none; font-size:20px; font-weight:700; letter-spacing:-.6px; display:flex; align-items:center; gap:9px; }
+.brand span { display:grid; place-items:center; width:29px; height:29px; border-radius:9px; background:var(--purple); color:white; font-family:"Vazirmatn",sans-serif; font-size:21px; }
+header p { margin:0; color:var(--muted); font-size:14px; }
+.translator { background:var(--paper); border:1px solid var(--line); border-radius:18px; box-shadow:0 15px 50px rgba(32,33,43,.055); overflow:hidden; }
+.language-bar { height:78px; display:flex; align-items:center; justify-content:center; gap:10px; border-bottom:1px solid var(--line); }
+.language { min-width:150px; border:0; background:transparent; border-radius:10px; padding:9px 16px; color:var(--muted); font:600 16px "DM Sans",sans-serif; cursor:pointer; transition:.2s; }
+.language small { display:block; font-weight:400; font-size:11px; margin-top:2px; opacity:.8; }
+.language.active { color:var(--purple); background:var(--lavender); }
+.swap { width:38px; height:38px; border:1px solid var(--line); background:white; border-radius:50%; color:var(--purple); font-size:22px; cursor:pointer; transition:transform .2s, background .2s; }
+.swap:hover { background:var(--lavender); transform:rotate(180deg); }
+.panels { display:grid; grid-template-columns:1fr 32px 1fr; padding:25px; gap:14px; align-items:stretch; }
+.panel { min-height:274px; border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column; overflow:hidden; }
+.input-panel { border-color:#cbc7f6; box-shadow:0 0 0 3px rgba(102,89,217,.055); }
+.panel-label { padding:14px 17px 11px; display:flex; justify-content:space-between; color:#696a78; font-size:12px; font-weight:600; }
+textarea { flex:1; width:100%; resize:none; border:0; outline:0; padding:7px 17px; background:transparent; color:var(--ink); font:400 20px/1.8 "Vazirmatn",sans-serif; }
+textarea[dir="ltr"] { font-family:"DM Sans",sans-serif; line-height:1.55; }
+textarea::placeholder { color:#acadb7; }
+.panel-footer, .result-footer { padding:12px 17px; min-height:43px; display:flex; justify-content:space-between; color:#a2a3ad; border-top:1px solid #f1f1f3; font-size:11px; }
+.text-button, .copy { color:var(--purple); border:0; background:none; padding:0; font:600 11px "DM Sans",sans-serif; cursor:pointer; }
+.copy:disabled { color:#a2a3ad; cursor:default; }
+.divider { align-self:center; color:#aaaab4; font-size:21px; text-align:center; }
+.result-panel { background:#fdfdff; }
+.result-text { flex:1; padding:8px 17px; white-space:pre-wrap; font:400 20px/1.55 "DM Sans",sans-serif; overflow-wrap:anywhere; }
+.result-text[dir="rtl"] { font-family:"Vazirmatn",sans-serif; line-height:1.8; text-align:right; }
+.placeholder { color:#aaabb5; font-size:15px; align-content:center; }
+.translate-button { display:flex; gap:10px; align-items:center; justify-content:center; margin:0 25px 25px auto; min-width:154px; border:0; border-radius:10px; padding:13px 19px; color:white; background:var(--purple); font:600 14px "DM Sans",sans-serif; cursor:pointer; box-shadow:0 5px 14px rgba(102,89,217,.23); transition:background .2s, transform .15s; }
+.translate-button:hover { background:#5549c6; transform:translateY(-1px); }.translate-button:disabled { background:#aaa8cc; cursor:wait; transform:none; }
+.tips { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; padding:40px 45px 8px; }.tips div { display:flex; gap:12px; }.tips b { display:grid; flex:0 0 30px; height:30px; place-items:center; border-radius:8px; background:var(--lavender); color:var(--purple); }.tips p { margin:0; color:#7e7f8b; font-size:12px; line-height:1.6; }.tips strong { color:#3f404b; font-size:13px; }
+footer { padding:20px; text-align:center; color:#9899a5; font:12px "Vazirmatn",sans-serif; } footer span { padding:0 6px; color:#cacad1; }
+@media (max-width:680px) { .page-shell { width:min(100% - 24px, 1000px); padding-top:24px; } header { margin-bottom:30px; } header p { display:none; } .language { min-width:110px; }.panels { grid-template-columns:1fr; padding:15px; }.divider { display:none; }.panel { min-height:205px; }.tips { padding:30px 5px 5px; grid-template-columns:1fr; gap:18px; }.translate-button { margin:0 15px 15px auto; }.result-text { min-height:130px; } }
+/* Ravan brand, interface language switch, and wider-screen support */
+.brand .logo-mark{font:700 21px "Vazirmatn",sans-serif}.brand small{font:600 12px "Vazirmatn",sans-serif;color:#6659d9;margin-left:2px}.header-tools{display:flex;align-items:center;gap:16px}.ui-language{display:flex;padding:3px;border:1px solid var(--line);border-radius:9px;background:#fff}.ui-language button{border:0;border-radius:6px;padding:5px 8px;background:transparent;color:var(--muted);font:700 11px "DM Sans",sans-serif;cursor:pointer}.ui-language button.active{color:#fff;background:var(--purple)}.hero{text-align:center;margin:clamp(34px,7vw,74px) auto clamp(24px,4vw,42px)}.hero span{color:var(--purple);font-weight:700;font-size:11px;letter-spacing:1.6px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:10px 0}.hero p{margin:0;color:var(--muted);font-size:clamp(14px,1.7vw,17px)}body[dir="rtl"]{font-family:"Vazirmatn",sans-serif}body[dir="rtl"] .header-tools,body[dir="rtl"] .panel-footer,body[dir="rtl"] .result-footer{flex-direction:row-reverse}body[dir="rtl"] .tips p,body[dir="rtl"] .hero{text-align:center}@media (min-width:1300px){.page-shell{max-width:1250px}.panel{min-height:340px}.translator{border-radius:24px}}@media(max-width:680px){.header-tools p{display:none}.header-tools{gap:8px}.brand small{display:none}.hero{margin-top:35px}.hero h1{letter-spacing:-1px}}

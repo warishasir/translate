@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravan | Persian & English Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header><a class="brand" href="#" aria-label="Ravan home"><span class="logo-mark">ر</span> Ravan <small>روان</small></a><div class="header-tools"><p id="tagline">Persian ↔ English, made simple</p><div class="ui-language"><button data-ui="en" class="active" type="button">EN</button><button data-ui="fa" type="button">فا</button></div></div></header>
+
+    <section class="hero"><span id="eyebrow">FAST, CLEAR, FREE</span><h1 id="heading">Say it naturally.</h1><p id="subheading">A simple bridge between Persian and English.</p></section><section class="translator" aria-label="Translation tool">
+      <div class="language-bar">
+        <button class="language active" data-language="fa" type="button">فارسی <small>Persian</small></button>
+        <button id="swap" class="swap" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
+        <button class="language" data-language="en" type="button">English <small>انگلیسی</small></button>
+      </div>
+
+      <div class="panels">
+        <div class="panel input-panel">
+          <div class="panel-label"><span id="sourceLabel">Persian</span><span id="count">0 / 5,000</span></div>
+          <textarea id="sourceText" lang="fa" dir="rtl" maxlength="5000" placeholder="اینجا بنویسید…"></textarea>
+          <div class="panel-footer"><button id="clear" class="text-button" type="button">Clear</button><span id="shortcut">Ctrl + Enter to translate</span></div>
+        </div>
+        <div class="divider" aria-hidden="true">→</div>
+        <div class="panel result-panel">
+          <div class="panel-label"><span id="targetLabel">English</span><button id="copy" class="copy" type="button" disabled aria-label="Copy translation">Copy</button></div>
+          <div id="resultText" class="result-text placeholder">Your translation will appear here.</div>
+          <div class="result-footer"><span id="status">Ready when you are</span></div>
+        </div>
+      </div>
+
+      <button id="translate" class="translate-button" type="button">Translate <span>→</span></button>
+    </section>
+
+    <section class="tips" aria-label="Helpful tips">
+      <div><b>↔</b><p><strong>Translate both ways</strong><br>Switch easily between Persian and English.</p></div>
+      <div><b>⌘</b><p><strong>Quick shortcut</strong><br>Press Ctrl + Enter to translate.</p></div>
+      <div><b>✦</b><p><strong>Clear and natural</strong><br>Built for everyday words and phrases.</p></div>
+    </section>
+  </main>
+  <footer>Made for connecting languages <span>•</span> فارسی و انگلیسی</footer>
+  <script src="app.js"></script>
+</body>
+</html>
